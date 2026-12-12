@@ -98,5 +98,14 @@ bot.catch((err) => console.error("bot error", err));
 
 bot.start({
   allowed_updates: ["chat_member", "message", "callback_query"],
+  drop_pending_updates: true,
 });
 console.log("Tealock running");
+
+// Release polling cleanly when Railway stops the old deployment
+const shutdown = async () => {
+  await bot.stop();
+  process.exit(0);
+};
+process.once("SIGINT", shutdown);
+process.once("SIGTERM", shutdown);
