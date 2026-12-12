@@ -1,4 +1,5 @@
 import { Bot, InlineKeyboard } from "grammy";
+import { registerCommands } from "./commands.js";
 
 const token = process.env.BOT_TOKEN;
 if (!token) throw new Error("BOT_TOKEN is required");
@@ -90,9 +91,12 @@ bot.callbackQuery(/^verify:(\d+)$/, async (ctx) => {
   await ctx.deleteMessage().catch(() => {});
 });
 
+// Stage 2: /price and /trending
+registerCommands(bot);
+
 bot.catch((err) => console.error("bot error", err));
 
 bot.start({
   allowed_updates: ["chat_member", "message", "callback_query"],
 });
-console.log("algo-guard running");
+console.log("Tealock running");
